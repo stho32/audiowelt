@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audiowelt – Drum & Bass</title>
+<link rel="stylesheet" href="stil.css">
+<script defer src="musik.js"></script>
+<script defer src="landschaft.js"></script>
+<script defer src="studio.js"></script>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="laut" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12"/></symbol>
+  <symbol id="stumm" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 10l5 5m0-5-5 5"/></symbol>
+  <symbol id="start" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M8 5v14m8-14v14"/></symbol>
+</svg>
+<header>
+  <strong><svg viewBox="0 0 36 32"><path d="M2 14v5M8 9v14M14 3v26M20 11v11M26 6v19M32 13v6"/></svg>Audiowelt</strong>
+  <div class="pegel"><button type="button" aria-label="Gesamtton stummschalten" aria-pressed="false"><svg><use href="#laut"/></svg></button><input id="gesamt" aria-label="Gesamtlautstärke" type="range" value="70"><output for="gesamt"></output></div>
+</header>
+<main>
+  <section class="buehne">
+    <canvas aria-hidden="true"></canvas>
+    <div class="kennung"><svg viewBox="0 0 24 24"><path d="M12 12C8 5 2 6 2 12s6 7 10 0 10-6 10 0-6 7-10 0Z"/></svg>Endlos-Mix</div>
+    <h1>Drum &amp; Bass</h1>
+    <div class="platte"><span id="titel"></span><span id="tonart"></span></div>
+    <div class="transport">
+      <button type="button" id="spielen"><svg><use href="#start"/></svg><span>Starten</span></button>
+      <button type="button" id="weiter"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 5v14l11-7z"/><path d="M19 5v14"/></svg>Nächster Song</button>
+      <button type="button" id="mischen"><svg viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Neu mischen</button>
+    </div>
+    <div class="stand"><span id="takt"></span><span id="warteschlange"></span><time>00:00</time></div>
+    <div id="fortschritt"></div>
+  </section>
+  <section class="pult">
+    <svg class="figur" viewBox="0 0 96 76" aria-hidden="true">
+      <path fill="#925efb" stroke="#291847" d="M22 64V49Q22 38 48 38T74 49V64Z"/>
+      <g class="kopf">
+        <path stroke="#b288ff" stroke-width="5" d="M24 28C24-4 72-4 72 28"/>
+        <rect x="26" y="12" width="44" height="32" rx="13" fill="#ff8abb" stroke="#ffc2df"/>
+        <rect x="30" y="17" width="36" height="21" rx="9" fill="#221636" stroke="none"/>
+        <path stroke="#69ffdf" stroke-width="3" d="M38 27q3-6 6 0m8 0q3-6 6 0"/>
+        <path stroke="#ff9bbf" d="M45 32q3 3 6 0"/>
+        <path stroke="#a57bff" stroke-width="8" d="M23 23v10m50-10v10"/>
+      </g>
+      <path fill="#211935" stroke="#ae92e6" d="M9 49h78l7 16v8H2v-8z"/>
+      <path stroke="#ae92e6" d="M3 65h90"/>
+      <g stroke="#ff8fbe" fill="#473259"><ellipse cx="22" cy="57" rx="14" ry="5"/><ellipse cx="74" cy="57" rx="14" ry="5"/></g>
+      <path stroke="#62f3dc" d="M41 54v6m5-7v6m5-5v7m5-8v6m21 10h8"/>
+      <g stroke="#ffcee5" fill="#ff92bf"><circle class="hand" cx="25" cy="51" r="5"/><circle cx="68" cy="52" r="5"/></g>
+    </svg>
+    <div><h2>Auto-DJ</h2><span id="aktion"></span></div>
+    <div class="ablauf"><h2 id="teil"></h2><span id="danach"></span></div>
+    <button id="dj" type="button" aria-pressed="true" aria-label="Auto-DJ">An</button>
+  </section>
+  <section class="generator">
+    <h2><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg>Generator</h2>
+    <div class="zeile"><label for="tempo">Tempo</label><div class="tempo"><button type="button" aria-label="Tempo senken">−</button><output for="tempo"></output><button type="button" aria-label="Tempo erhöhen">+</button></div></div>
+    <input id="tempo" type="range" min="140" max="200" value="174">
+    <div class="zeile">Wechsel nach <span id="intervall"></span></div>
+    <div id="wahl" role="group" aria-label="Takte bis zum Wechsel"></div>
+    <div class="zeile"><label for="variation">Variation</label><output for="variation"></output></div>
+    <input id="variation" type="range" min="1" max="4" value="2">
+    <small>Der Beat variiert im gewählten Abstand. Bass und Synth folgen gemeinsam der Songform.</small>
+    <h2 class="gesang"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0m-7 7v5m-4 0h8"/></svg>Gesang</h2>
+    <div id="gesang"></div>
+  </section>
+  <section class="mixer">
+    <h2><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>Spurmixer</h2>
+    <div id="spuren"></div>
+    <div id="harmonie"><span>Akkorde</span><div id="akkordfolge"></div><span>Bass: <strong id="bassfarbe"></strong> · Synth: <strong id="klang"></strong></span></div>
+    <template>
+      <div class="spur">
+        <button type="button" aria-pressed="false"><svg><use href="#laut"/></svg></button>
+        <label></label><div class="muster" aria-hidden="true"></div>
+        <input type="range"><output></output>
+      </div>
+    </template>
+  </section>
+</main>
+<p role="alert"></p>
+</body>
+</html>
